@@ -102,7 +102,7 @@ The grammar is specified using ABNF, as described in `RFC4234`_
                             %x41-5A /  ; A-Z
                             %x5F    /  ; _
                             %x61-7A)   ; a-z
-    quoted-string     = quote 1*(unescaped-char / escaped-char) quote
+    quoted-string     = quote *(unescaped-char / escaped-char) quote
     unescaped-char    = %x20-21 / %x23-5B / %x5D-10FFFF
     escape            = %x5C   ; Back slash: \
     quote             = %x22   ; Double quote: '"'
@@ -178,7 +178,7 @@ Identifiers
                             %x41-5A /  ; A-Z
                             %x5F    /  ; _
                             %x61-7A)   ; a-z
-    quoted-string     = quote 1*(unescaped-char / escaped-char) quote
+    quoted-string     = quote *(unescaped-char / escaped-char) quote
     unescaped-char    = %x20-21 / %x23-5B / %x5D-10FFFF
     escape            = %x5C   ; Back slash: \
     quote             = %x22   ; Double quote: '"'
@@ -198,11 +198,11 @@ single element from a JSON document.  The return value for an ``identifier`` is
 the value associated with the identifier.  If the ``identifier`` does not exist
 in the JSON document, than a ``null`` value is returned.
 
-From the grammar rule listed above identifiers can be one or more characters,
-and must start with ``A-Za-z_``.
+An unquoted identifier must contain at least one character and start with
+a letter from ``A-Z`` or ``a-z``, or an underscore.
 
 An identifier can also be quoted.  This is necessary when an identifier has
-characters not specified in the ``unquoted-string`` grammar rule.
+characters not specified in the ``unquoted-string`` grammar rule or is empty.
 In this situation, an identifier is specified with a double quote, followed by
 any number of ``unescaped-char`` or ``escaped-char`` characters, followed by a
 double quote.  The ``quoted-string`` rule is the same grammar rule as a JSON
@@ -221,6 +221,7 @@ Examples
    search(foo, {"foo": "value"}) -> "value"
    search(bar, {"foo": "value"}) -> null
    search(foo, {"foo": [0, 1, 2]}) -> [0, 1, 2]
+   search("", {"": "value"}) -> "value"
    search("with space", {"with space": "value"}) -> "value"
    search("special chars: !@#", {"special chars: !@#": "value"}) -> "value"
    search("quote\"char", {"quote\"char": "value"}) -> "value"
