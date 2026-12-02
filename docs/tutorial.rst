@@ -158,6 +158,38 @@ projections:
 * Flatten Projections
 * Filter Projections
 
+The examples below separate the part that selects values (LHS) from the
+expression applied to each selected value (RHS). In these examples,
+the dot marks the boundary.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Projection
+     - Select values (LHS)
+     - Project each value (RHS)
+   * - List
+     - ``people[*]``
+     - ``.first``
+   * - Slice
+     - ``people[:2]``
+     - ``.first``
+   * - Object
+     - ``ops.*``
+     - ``.numArgs``
+   * - Flatten
+     - ``reservations[].instances[]``
+     - ``.state``
+   * - Filter
+     - ``machines[?state == 'running']``
+     - ``.name``
+
+For example, ``people[*].first`` applies ``first`` to each person. In
+``people[*].first[0]``, the index is still part of the projection: it applies
+to each person's ``first`` value. Use ``people[*].first | [0]`` to index
+the collected list instead (see the :ref:`pipe-expressions` section).
+
+
 List and Slice Projections
 --------------------------
 
@@ -404,6 +436,8 @@ A filter expression is defined for an array and has the general form
 comparators are available and how they work, but the standard comparators are
 supported, i.e ``==, !=, <, <=, >, >=``.
 
+
+.. _pipe-expressions:
 
 Pipe Expressions
 ================
