@@ -1492,8 +1492,17 @@ max_by
 
 Return the maximum element in an array using the expression ``expr`` as the
 comparison key.  The entire maximum element is returned.
-Below are several examples using the ``people`` array (defined above) as the
-given input.
+The following examples use this input::
+
+  {
+    "people": [
+      {"age": 20, "age_str": "20", "bool": true, "name": "a"},
+      {"age": 40, "age_str": "40", "bool": false, "name": "b"},
+      {"age": 30, "age_str": "30", "bool": true, "name": "c"},
+      {"age": 50, "age_str": "50", "bool": false, "name": "d"},
+      {"age": 10, "age_str": "10", "bool": true, "name": 3}
+    ]
+  }
 
 
 .. cssclass:: table
@@ -1510,7 +1519,7 @@ given input.
   * - ``max_by(people, &to_number(age_str))``
     - ``{"age": 50, "age_str": "50", "bool": false, "name": "d"}``
   * - ``max_by(people, &age_str)``
-    - ``<error: invalid-type>``
+    - ``{"age": 50, "age_str": "50", "bool": false, "name": "d"}``
   * - ``max_by(people, age)``
     - ``<error: invalid-type>``
 
@@ -1591,7 +1600,7 @@ min_by
     min_by(array elements, expression->number|expression->string expr)
 
 Return the minimum element in an array using the expression ``expr`` as the
-comparison key.  The entire maximum element is returned.
+comparison key.  The entire minimum element is returned.
 Below are several examples using the ``people`` array (defined above) as the
 given input.
 
@@ -1610,7 +1619,7 @@ given input.
   * - ``min_by(people, &to_number(age_str))``
     - ``{"age": 10, "age_str": "10", "bool": true, "name": 3}``
   * - ``min_by(people, &age_str)``
-    - ``<error: invalid-type>``
+    - ``{"age": 10, "age_str": "10", "bool": true, "name": 3}``
   * - ``min_by(people, age)``
     - ``<error: invalid-type>``
 
