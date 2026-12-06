@@ -148,15 +148,32 @@ If you want all the details about how slices work, check out the
 Projections
 ===========
 
-Projections are one of the key features of JMESPath.  It allows you
-to apply an expression to a collection of elements.  There are five kinds of
-projections:
+A projection applies an expression to each selected element of a collection.
+For example, in ``people[*].name``, the left-hand side ``people[*]`` selects
+the elements and the right-hand side ``.name`` reads the field on each one.
+The table shows where the selection syntax changes across projection types.
 
-* List Projections
-* Slice Projections
-* Object Projections
-* Flatten Projections
-* Filter Projections
+.. list-table::
+   :header-rows: 1
+
+   * - Projection
+     - Example
+     - Elements selected
+   * - List
+     - ``people[*].name``
+     - Every element of the ``people`` array.
+   * - Slice
+     - ``people[0:2].name``
+     - The first two elements of the ``people`` array.
+   * - Object
+     - ``people.*.name``
+     - Every value in the ``people`` object, regardless of its key.
+   * - Flatten
+     - ``groups[].name``
+     - The elements of ``groups`` after flattening one level of nested arrays.
+   * - Filter
+     - ``machines[?state=='running'].name``
+     - The elements of the ``machines`` array whose state is ``running``.
 
 List and Slice Projections
 --------------------------
