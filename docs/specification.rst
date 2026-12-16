@@ -419,8 +419,8 @@ Examples
   search([0], ["first", "second", "third"]) -> "first"
   search([-1], ["first", "second", "third"]) -> "third"
   search([100], ["first", "second", "third"]) -> null
-  search(foo[0], {"foo": ["first", "second", "third"]) -> "first"
-  search(foo[100], {"foo": ["first", "second", "third"]) -> null
+  search(foo[0], {"foo": ["first", "second", "third"]}) -> "first"
+  search(foo[100], {"foo": ["first", "second", "third"]}) -> null
   search(foo[0][0], {"foo": [[0, 1], [1, 2]]}) -> 0
 
 
